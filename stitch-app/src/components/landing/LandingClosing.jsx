@@ -123,7 +123,7 @@ const FloatTile = ({ className, style, children }) => (
 );
 
 const ClosingArtifacts = () => (
-  <div aria-hidden="true" className="cp-fade cp-drift pointer-events-none absolute inset-0 hidden lg:block">
+  <div aria-hidden="true" className="cp-fade cp-drift pointer-events-none absolute inset-0 hidden xl:block">
     <FloatTile className="bg-white shadow-[0_8px_24px_rgba(0,0,0,0.08),0_0_0_1px_#ececee]" style={{ left: '9%', top: '26%', rotate: '-8deg' }}>
       <span className="absolute left-[22%] top-[16%] h-[62%] w-[56%] rounded bg-[#f4f4f5]" />
       <span className="absolute bottom-[14%] left-[12%] rounded bg-[#E5484D] px-1.5 py-0.5 text-[13px] font-bold text-white">PDF</span>
