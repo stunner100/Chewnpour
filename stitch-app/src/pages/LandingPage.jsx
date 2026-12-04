@@ -4,8 +4,6 @@ import { useAuth } from '../contexts/AuthContext';
 import { capturePostHogEvent } from '../lib/posthog';
 import BrandLogo from '../components/BrandLogo';
 import AppIcon from '../components/AppIcon';
-import { LandingDashboardPreview, LandingLessonPreview } from '../components/landing/LandingProductPreviews';
-import HeroDashboardStage from '../components/landing/HeroDashboardStage';
 
 /**
  * Landing page — Slate redesign (light Apple Notes aesthetic).
@@ -39,52 +37,6 @@ const FEATURE_CARDS = [
     title: 'Structured Lessons',
     body: 'Definitions, mechanisms, and worked examples laid out the way a great tutor would explain them.',
   },
-];
-
-const FEATURE_PREVIEWS = [
-  {
-    icon: 'folder',
-    title: 'Courses & Topics',
-    body: 'Organise every upload into courses with nested topics, tags, and progress you can resume anytime.',
-  },
-  {
-    icon: 'sync',
-    title: 'Always in Sync',
-    body: 'Your materials, lessons, and quiz progress stay available across sessions — pick up where you left off.',
-  },
-  {
-    icon: 'search',
-    title: 'Search Your Syllabus',
-    body: 'Find a concept, open the lesson, jump into a quiz, or ask the tutor — all from one search.',
-  },
-];
-
-const WORKFLOW_TABS = [
-  {
-    id: 'model',
-    label: 'Select your model',
-    title: 'Pick Your Focus',
-    body: 'Choose lesson depth, quiz intensity, or tutor chat. ChewnPour adapts explanations to how you revise — not the other way around.',
-  },
-  {
-    id: 'capture',
-    label: 'Upload Content',
-    title: 'Capture Your Syllabus',
-    body: 'Upload PDFs, DOCX, and PPTX lecture decks. We extract the structure, key concepts, and practice questions automatically.',
-  },
-  {
-    id: 'answers',
-    label: 'Get Intelligent Answers',
-    title: 'Ask Across Everything',
-    body: 'The AI tutor answers from the lesson you have open — summarise, re-explain, or generate a quiz on the weak spots.',
-  },
-];
-
-const AI_FEATURES = [
-  { icon: 'forum', title: 'Ask the open lesson', body: 'Ask questions about the exact lesson you’re reading.' },
-  { icon: 'lightbulb', title: 'Simplify a concept', body: 'Get difficult ideas explained in simpler language.' },
-  { icon: 'quiz', title: 'Test immediately', body: 'Turn an explanation into instant practice.' },
-  { icon: 'arrow_forward', title: 'Start a quiz', body: 'Move from learning to active recall in one click.' },
 ];
 
 const STEPS = [
@@ -231,61 +183,8 @@ const LandingPageStyles = () => (
       0%, 100% { transform: translateY(0); }
       50% { transform: translateY(-10px); }
     }
-    @keyframes heroDashboardFloat {
-      0%, 100% { transform: translate3d(0, 0, 0); }
-      50% { transform: translate3d(0, -3px, 0); }
-    }
-    @keyframes heroDemoDot {
-      0%, 80%, 100% { opacity: 0.28; transform: translateY(0); }
-      40% { opacity: 1; transform: translateY(-2px); }
-    }
-    @keyframes heroDemoCaret {
-      0%, 45% { opacity: 1; }
-      50%, 100% { opacity: 0; }
-    }
-    @keyframes heroDemoRise {
-      from { opacity: 0; transform: translateY(6px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-    @keyframes heroDemoCheck {
-      from { opacity: 0; transform: scale(0.6); }
-      to { opacity: 1; transform: scale(1); }
-    }
-    .hero-dashboard-float {
-      animation: heroDashboardFloat 7s ease-in-out infinite;
-    }
-    .hero-demo-dot {
-      animation: heroDemoDot 1s ease-in-out infinite;
-    }
-    .hero-demo-caret {
-      animation: heroDemoCaret 1s step-end infinite;
-    }
-    .hero-demo-rise {
-      animation: heroDemoRise 380ms cubic-bezier(0.165, 0.84, 0.44, 1) both;
-    }
-    .hero-demo-check {
-      animation: heroDemoCheck 220ms ease both;
-    }
-    .hero-demo-mark {
-      background: rgba(0, 122, 255, 0.16);
-    }
-    @media (max-width: 1023px), (hover: none), (pointer: coarse) {
-      .hero-demo-cursor { display: none; }
-    }
     @media (prefers-reduced-motion: reduce) {
-      .slate-float, .slate-float-delay, .slate-float-slow,
-      .hero-dashboard-float, .hero-demo-dot, .hero-demo-caret,
-      .hero-demo-rise, .hero-demo-check { animation: none; }
-    }
-    .landing-product-stage {
-      container-type: inline-size;
-      aspect-ratio: 1120 / 700;
-    }
-    .landing-product-stage__inner {
-      width: 1120px;
-      height: 700px;
-      transform: scale(0.77);
-      transform: scale(calc(100cqi / 1120px));
+      .slate-float, .slate-float-delay, .slate-float-slow { animation: none; }
     }
   `}</style>
 );
@@ -482,11 +381,6 @@ const HeroSection = ({ captureLandingEvent }) => (
         </div>
       </div>
 
-      <div className="relative z-10 mx-auto mt-14 w-full max-w-[860px] lg:mt-16">
-        <HeroDashboardStage>
-          <LandingDashboardPreview />
-        </HeroDashboardStage>
-      </div>
     </div>
   </section>
 );
@@ -501,80 +395,6 @@ const IntroBridge = () => (
     </p>
   </section>
 );
-
-const PreviewSidebar = () => (
-  <div className="mx-auto w-[88%] rounded-t-2xl border border-b-0 border-[#E5E5EA] bg-white shadow-sm">
-    <div className="flex items-center gap-1.5 border-b border-[#E5E5EA] bg-[#F9F9F9] px-3 py-2">
-      <span className="size-1.5 rounded-full bg-[#FF5F57]" />
-      <span className="size-1.5 rounded-full bg-[#FEBC2E]" />
-      <span className="size-1.5 rounded-full bg-[#28C840]" />
-      <span className="ml-1 text-[10px] font-semibold text-[#8E8E93]">Study</span>
-    </div>
-    <div className="space-y-1.5 px-3 py-3">
-      <div className="flex items-center gap-2 rounded-lg bg-[#E5E5EA] px-2 py-1.5 text-[11px] font-semibold text-[#0A0A0A]">
-        <AppIcon name="dashboard" className="text-[12px]" />
-        Dashboard
-      </div>
-      {[
-        ['cloud_upload', 'Upload'],
-        ['menu_book', 'Lessons'],
-        ['quiz', 'Quizzes'],
-      ].map(([icon, label]) => (
-        <div key={label} className="flex items-center gap-2 px-2 py-1 text-[11px] text-[#6B6B70]">
-          <AppIcon name={icon} className="text-[12px]" style={{ color: BLUE }} />
-          {label}
-        </div>
-      ))}
-      <div className="mt-2 flex items-center gap-2 rounded-lg bg-[#F2F2F7] px-2 py-1.5 text-[10px] text-[#8E8E93]">
-        <AppIcon name="search" className="text-[12px]" />
-        Search materials, lessons, or topics...
-      </div>
-    </div>
-  </div>
-);
-
-const PreviewSync = () => (
-  <div className="mx-auto flex w-[78%] flex-col items-center rounded-2xl border border-[#E5E5EA] bg-white px-4 py-5 shadow-sm">
-    <span className="inline-flex size-10 items-center justify-center rounded-full text-white" style={{ background: BLUE }}>
-      <AppIcon name="check" className="text-[20px]" />
-    </span>
-    <p className="mt-3 text-[12px] font-bold text-[#0A0A0A]">ChewnPour Sync</p>
-    <p className="mt-1 text-center text-[10px] leading-snug text-[#6B6B70]">
-      Lessons and quizzes are up to date across your devices.
-    </p>
-    <div className="mt-3 h-1.5 w-full overflow-hidden rounded-full bg-[#F2F2F7]">
-      <div className="h-full w-[92%] rounded-full" style={{ background: BLUE }} />
-    </div>
-  </div>
-);
-
-const PreviewEditor = () => (
-  <div className="mx-auto w-[90%] rounded-t-2xl border border-b-0 border-[#E5E5EA] bg-white shadow-sm">
-    <div className="flex flex-wrap items-center gap-1.5 border-b border-[#E5E5EA] px-3 py-2">
-      <span className="rounded-full bg-[#F2F2F7] px-2 py-0.5 text-[10px] font-semibold text-[#0A0A0A]">Save as lesson</span>
-      <span className="rounded-full bg-[#F2F2F7] px-2 py-0.5 text-[10px] font-semibold text-[#0A0A0A]">Copy</span>
-      <span className="ml-auto inline-flex size-5 items-center justify-center rounded-full text-white" style={{ background: BLUE }}>
-        <AppIcon name="auto_awesome" className="text-[11px]" />
-      </span>
-    </div>
-    <div className="space-y-2 px-3 py-3">
-      <p className="text-[11px] font-bold text-[#0A0A0A]">Working memory</p>
-      <p className="text-[10px] leading-relaxed text-[#6B6B70]">
-        Short-term store that holds information while you process it during study.
-      </p>
-      <div className="flex flex-wrap gap-1">
-        <span className="rounded bg-[#E5F0FF] px-1.5 py-0.5 text-[9px] font-semibold" style={{ color: BLUE }}>definition</span>
-        <span className="rounded bg-[#F2F2F7] px-1.5 py-0.5 text-[9px] font-semibold text-[#6B6B70]">example</span>
-      </div>
-    </div>
-  </div>
-);
-
-const FEATURE_PREVIEW_VISUALS = {
-  'Courses & Topics': PreviewSidebar,
-  'Always in Sync': PreviewSync,
-  'Search Your Syllabus': PreviewEditor,
-};
 
 const FeaturesSection = () => (
   <section id="features" className="mx-auto max-w-[1080px] px-5 py-8 sm:px-6 sm:py-14">
@@ -600,168 +420,6 @@ const FeaturesSection = () => (
       ))}
     </div>
 
-    <div className="mt-5 grid gap-5 md:grid-cols-3">
-      {FEATURE_PREVIEWS.map((card) => {
-        const Visual = FEATURE_PREVIEW_VISUALS[card.title] || PreviewSidebar;
-        return (
-          <article
-            key={card.title}
-            className="overflow-hidden rounded-[22px] border border-[#ECECF0] bg-white shadow-[0_8px_30px_rgba(15,23,42,0.04)]"
-          >
-            <div className="relative h-[168px] overflow-hidden bg-[#EEF3F8] pt-6">
-              <div className="absolute inset-x-0 bottom-0 translate-y-2">
-                <Visual />
-              </div>
-            </div>
-            <div className="px-7 pb-7 pt-5">
-              <AppIcon name={card.icon} className="text-[26px]" style={{ color: BLUE }} aria-hidden="true" />
-              <h3 className="mt-3 text-[17px] font-bold tracking-[-0.01em] text-[#0A0A0A]">{card.title}</h3>
-              <p className="mt-2 text-[14px] leading-relaxed text-[#6B6B70]">{card.body}</p>
-            </div>
-          </article>
-        );
-      })}
-    </div>
-  </section>
-);
-
-const WorkflowPanel = ({ tabId }) => {
-  if (tabId === 'capture') {
-    return (
-      <div className="rounded-[20px] border border-dashed border-[#C7C7CC] bg-white p-6 text-center">
-        <span className="mx-auto flex size-12 items-center justify-center rounded-2xl bg-[#E5F0FF]" style={{ color: BLUE }}>
-          <AppIcon name="cloud_upload" className="text-[24px]" />
-        </span>
-        <p className="mt-4 text-sm font-bold text-[#0A0A0A]">Drop lecture PDFs or slides</p>
-        <p className="mt-1 text-xs text-[#6B6B70]">PDF · PPTX · DOCX · images · max 50MB</p>
-        <div className="mt-4 flex flex-wrap justify-center gap-2">
-          {['Week 3 slides.pdf', 'Lab notes.png'].map((file) => (
-            <span key={file} className="rounded-full bg-[#F2F2F7] px-3 py-1 text-xs font-medium text-[#6B6B70]">
-              {file}
-            </span>
-          ))}
-        </div>
-      </div>
-    );
-  }
-
-  if (tabId === 'answers') {
-    return (
-      <div className="space-y-3 rounded-[20px] border border-[#E5E5EA] bg-[#F9F9F9] p-5">
-        <div className="ml-auto max-w-[85%] rounded-2xl rounded-br-md bg-[#111] px-4 py-3 text-sm text-white">
-          What’s the difference between working and long-term memory?
-        </div>
-        <div className="max-w-[90%] rounded-2xl rounded-bl-md border border-[#E5E5EA] bg-white px-4 py-3 text-sm leading-relaxed text-[#0A0A0A] shadow-sm">
-          Working memory holds what you’re using right now. Long-term memory stores lasting knowledge — your lecture notes become the bridge between them.
-        </div>
-        <div className="flex items-center gap-2 rounded-full border border-[#E5E5EA] bg-white px-3 py-2">
-          <span className="flex-1 text-sm text-[#8E8E93]">Ask across your materials…</span>
-          <span className="inline-flex size-8 items-center justify-center rounded-full text-white" style={{ background: BLUE }}>
-            <AppIcon name="arrow_upward" className="text-[18px]" />
-          </span>
-        </div>
-      </div>
-    );
-  }
-
-  return (
-    <div className="rounded-[20px] border border-[#E5E5EA] bg-[#F9F9F9] p-5">
-      <p className="text-xs font-semibold uppercase tracking-wide text-[#8E8E93]">Focus mode</p>
-      <div className="mt-3 space-y-2">
-        {[
-          ['menu_book', 'Lesson depth', 'Clear explanations'],
-          ['quiz', 'Quiz intensity', 'Exam-style checks'],
-          ['smart_toy', 'Tutor chat', 'Ask anything'],
-        ].map(([icon, title, detail], index) => (
-          <div
-            key={title}
-            className={`flex items-center gap-3 rounded-2xl border px-3 py-3 ${
-              index === 0 ? 'border-[#007AFF] bg-[#E5F0FF]' : 'border-[#E5E5EA] bg-white'
-            }`}
-          >
-            <span
-              className="inline-flex size-9 items-center justify-center rounded-xl text-white"
-              style={{ background: index === 0 ? BLUE : '#C7C7CC' }}
-            >
-              <AppIcon name={icon} className="text-[18px]" />
-            </span>
-            <div className="min-w-0 flex-1">
-              <p className="text-sm font-bold text-[#0A0A0A]">{title}</p>
-              <p className="text-xs text-[#6B6B70]">{detail}</p>
-            </div>
-            {index === 0 ? (
-              <AppIcon name="check" className="text-[18px]" style={{ color: BLUE }} />
-            ) : null}
-          </div>
-        ))}
-      </div>
-    </div>
-  );
-};
-
-const WorkflowSection = ({ activeTab, onTabChange }) => {
-  const active = WORKFLOW_TABS.find((tab) => tab.id === activeTab) || WORKFLOW_TABS[0];
-  return (
-    <section className="mx-auto max-w-[1120px] px-5 py-16 sm:px-6 sm:py-24">
-      <div className="mx-auto max-w-2xl text-center">
-        <h2 className="text-3xl font-bold tracking-[-0.02em] sm:text-4xl">From idea to action in seconds.</h2>
-        <p className="mt-4 text-[#6B6B70]">
-          Choose how you want to work. ChewnPour adapts to your workflow, not the other way around.
-        </p>
-      </div>
-
-      <div className="mx-auto mt-10 flex max-w-3xl flex-col gap-2 rounded-full bg-[#F2F2F7] p-1.5 sm:flex-row">
-        {WORKFLOW_TABS.map((tab) => {
-          const isActive = tab.id === active.id;
-          return (
-            <button
-              key={tab.id}
-              type="button"
-              onClick={() => onTabChange(tab.id)}
-              className={`flex-1 rounded-full px-4 py-3 text-sm font-semibold transition ${
-                isActive ? 'bg-white text-[#0A0A0A] shadow-sm' : 'text-[#6B6B70] hover:text-[#0A0A0A]'
-              }`}
-            >
-              {tab.label}
-            </button>
-          );
-        })}
-      </div>
-
-      <div className="mt-8 grid items-center gap-8 rounded-[28px] border border-[#E5E5EA] bg-white p-6 shadow-sm md:grid-cols-2 md:p-10">
-        <div>
-          <AppIcon name="auto_awesome" className="text-[28px]" style={{ color: BLUE }} aria-hidden="true" />
-          <h3 className="mt-4 text-2xl font-bold tracking-[-0.02em]">{active.title}</h3>
-          <p className="mt-3 text-[15px] leading-relaxed text-[#6B6B70]">{active.body}</p>
-        </div>
-        <WorkflowPanel tabId={active.id} />
-      </div>
-    </section>
-  );
-};
-
-const AiSection = () => (
-  <section id="study-demo" className="mx-auto max-w-[1120px] px-5 py-10 sm:px-6 sm:py-16">
-    <div className="mx-auto max-w-2xl text-center">
-      <h2 className="text-3xl font-bold tracking-[-0.02em] sm:text-4xl">Never get stuck while studying.</h2>
-      <p className="mt-4 text-[#6B6B70]">
-        Your AI Tutor understands the lesson you&apos;re reading. Ask questions, simplify difficult concepts and test your understanding without leaving the page.
-      </p>
-    </div>
-
-    <div className="mt-12">
-      <LandingLessonPreview />
-    </div>
-
-    <div className="mt-12 grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
-      {AI_FEATURES.map((item) => (
-        <div key={item.title}>
-          <BlueIconTile name={item.icon} />
-          <h3 className="mt-4 text-lg font-bold">{item.title}</h3>
-          <p className="mt-2 text-sm leading-relaxed text-[#6B6B70]">{item.body}</p>
-        </div>
-      ))}
-    </div>
   </section>
 );
 
@@ -1058,7 +716,6 @@ const LandingPage = () => {
   const { user } = useAuth();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [openFaq, setOpenFaq] = useState(0);
-  const [workflowTab, setWorkflowTab] = useState('model');
   const [testimonialIndex, setTestimonialIndex] = useState(0);
 
   const captureLandingEvent = (eventName, properties = {}) =>
@@ -1083,8 +740,6 @@ const LandingPage = () => {
         <HeroSection captureLandingEvent={captureLandingEvent} />
         <IntroBridge />
         <FeaturesSection />
-        <WorkflowSection activeTab={workflowTab} onTabChange={setWorkflowTab} />
-        <AiSection />
         <HowSection captureLandingEvent={captureLandingEvent} />
         <PricingSection captureLandingEvent={captureLandingEvent} />
         <TestimonialsSection
