@@ -15,7 +15,8 @@ export const SECTION_HEADING = 'cp-display m-0 text-[clamp(32px,3.6vw,44px)] fon
 export const LandingStyles = () => (
   <style>{`
     .cp-display{font-family:'Bricolage Grotesque','Plus Jakarta Sans',system-ui,sans-serif;font-optical-sizing:auto;text-wrap:balance}
-    .cp-root :where(a,button,summary):focus-visible{outline:2px solid #007AFF;outline-offset:3px;border-radius:9999px}
+    .cp-root :where(a,button):focus-visible{outline:2px solid #007AFF;outline-offset:3px;border-radius:9999px}
+    .cp-root summary:focus-visible{outline:2px solid #007AFF;outline-offset:2px;border-radius:16px}
     .cp-root details>summary{list-style:none;cursor:pointer}
     .cp-root details>summary::-webkit-details-marker{display:none}
     .cp-root details[open] .cp-chev{transform:rotate(180deg)}

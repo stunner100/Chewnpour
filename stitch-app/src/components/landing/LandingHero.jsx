@@ -49,7 +49,7 @@ export const LandingHeader = ({ onCta }) => (
   <header className="sticky top-0 z-20 border-b border-[#f0f0f1] bg-white/90 backdrop-blur-xl">
     <nav className="mx-auto flex h-[72px] max-w-[1200px] items-center justify-between gap-4 px-5">
       <div className="flex items-center gap-10">
-        <Link to="/" aria-label="ChewnPour home">
+        <Link to="/" aria-label="ChewnPour home" className="inline-flex h-11 items-center">
           <BrandLogo className="h-7 w-auto" decorative />
         </Link>
         <div className="hidden gap-7 text-[15px] font-semibold md:flex">
@@ -166,7 +166,7 @@ const ProductWindow = () => (
             <span className="inline-flex h-9 items-center whitespace-nowrap rounded-full bg-[#141414] px-3.5 text-white">
               Start quiz · 10 questions
             </span>
-            <span className="inline-flex h-9 items-center rounded-full bg-[#f0f0f1] px-3.5">Ask tutor</span>
+            <span className="inline-flex h-9 items-center whitespace-nowrap rounded-full bg-[#f0f0f1] px-3.5">Ask tutor</span>
           </div>
           {/* On phones the tutor panel is hidden, so the citation shows here instead */}
           <div className="mt-4 flex flex-col gap-2 rounded-xl bg-[#fafafa] p-3 text-[13px] leading-[1.5] shadow-[inset_0_0_0_1px_#f0f0f1] md:hidden">
