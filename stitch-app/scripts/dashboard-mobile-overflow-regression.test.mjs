@@ -64,9 +64,28 @@ requireIncludes(
 );
 requireIncludes(
   dashboardSource,
-  'shrink-0 text-body-sm font-semibold text-text-secondary hover:text-text-primary',
-  'View library must stay visible instead of being clipped off the right edge',
+  '-my-2 inline-flex min-h-11 min-w-11 shrink-0 items-center justify-end text-body-sm font-semibold text-text-secondary hover:text-text-primary',
+  'See all and View library must stay visible and be 44px touch targets',
 );
+requireIncludes(
+  dashboardSource,
+  'inline-flex min-h-11 items-center rounded-full bg-surface px-4',
+  'Course card buttons must be 44px touch targets',
+);
+if (dashboardSource.includes('min-h-9')) {
+  throw new Error('Study home buttons must not drop below 44px on phones');
+}
+
+// Progress on phones: 44px chips and month buttons, score bars visible, plan first.
+const [topicList, calendar, progressPage] = await Promise.all([
+  read('src/components/progress/TopicStrengthList.jsx'),
+  read('src/components/progress/StudyCalendar.jsx'),
+  read('src/pages/StudyProgressMastery.jsx'),
+]);
+requireIncludes(topicList, 'min-h-11 rounded-full px-4', 'Topic filter chips must be 44px touch targets');
+requireIncludes(topicList, 'order-last col-span-2 block h-1.5', 'Topic score bars must show on phones, under the title');
+requireIncludes(calendar, 'inline-flex size-11 items-center justify-center rounded-full', 'Month buttons must be 44px touch targets');
+requireIncludes(progressPage, 'order-first lg:sticky lg:top-6 lg:order-none', 'The study plan must come right after the summary on phones');
 if (!dashboardSource.includes('[overflow-wrap:anywhere]')) {
   throw new Error('Long course and topic titles must wrap instead of clipping at the card edge');
 }
