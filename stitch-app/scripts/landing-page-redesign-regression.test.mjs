@@ -1,13 +1,17 @@
-import { existsSync, readFileSync } from 'fs';
+import { existsSync, readdirSync, readFileSync } from 'fs';
 import { resolve, dirname } from 'path';
 import { fileURLToPath } from 'url';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const projectRoot = resolve(__dirname, '..');
 
-const landingPage = readFileSync(resolve(projectRoot, 'src/pages/LandingPage.jsx'), 'utf-8');
+const landingEntry = readFileSync(resolve(projectRoot, 'src/pages/LandingPage.jsx'), 'utf-8');
+const landingDir = resolve(projectRoot, 'src/components/landing');
+// The page is split into section files; check the page and its sections together.
+const landingPage = [landingEntry, ...readdirSync(landingDir).sort().map((file) => readFileSync(resolve(landingDir, file), 'utf-8'))].join('\n');
 const studentDashboard = readFileSync(resolve(projectRoot, 'src/pages/StudentDashboard.jsx'), 'utf-8');
 const dashboardLayout = readFileSync(resolve(projectRoot, 'src/components/DashboardLayout.jsx'), 'utf-8');
+const indexHtml = readFileSync(resolve(projectRoot, 'index.html'), 'utf-8');
 
 let passed = 0;
 let failed = 0;
@@ -22,41 +26,49 @@ const assert = (condition, label) => {
     }
 };
 
-console.log('--- Landing + dashboard Slate redesign regression ---\n');
+console.log('--- Landing "clean sheet" + dashboard regression ---\n');
 
+// Behaviour that must survive any landing redesign
 assert(landingPage.includes('useAuth'), 'Uses useAuth hook');
 assert(landingPage.includes('<Navigate to="/dashboard" replace />'), 'Redirects logged-in users to dashboard');
 assert(!landingPage.includes("from 'convex/react'"), 'Landing page is Convex-free');
 assert(landingPage.includes('capturePostHogEvent'), 'Imports PostHog helper');
-assert(landingPage.includes("landing_cta_clicked"), 'Tracks CTA analytics event');
-assert(landingPage.includes('New · Built in Academic intelligence'), 'Hero badge matches Slate “New” treatment');
-assert(landingPage.includes('slate-paper'), 'Bottom CTA uses paper décor class');
-assert(landingPage.includes('STEP_VISUALS'), 'How-it-works uses richer step visuals');
-assert(landingPage.includes('See how it works'), 'Hero includes secondary how-it-works link');
-assert(landingPage.includes('<PricingSection'), 'Pricing section is rendered');
-assert(landingPage.includes('<CtaSection captureLandingEvent={captureLandingEvent} />'), 'Final CTA section receives CTA tracking');
-assert(landingPage.includes('Start free'), 'Bottom CTA uses Start free');
-assert(landingPage.includes('Free Plan'), 'Free plan card present');
-assert(landingPage.includes('Free forever, no subscription'), 'Landing states the product is free');
+assert(landingPage.includes('landing_cta_clicked'), 'Tracks CTA analytics event');
+for (const cta of ['nav_login', 'nav_get_started', 'hero_start_free', 'hero_past_questions', 'bottom_start_free']) {
+    assert(landingPage.includes(`'${cta}'`), `Tracks the ${cta} CTA`);
+}
+assert(landingPage.includes('to="/signup"'), 'Signup route preserved');
+assert(landingPage.includes('to="/login"'), 'Login route preserved');
+assert(landingPage.includes('to="/past-questions"'), 'Hero links to public past questions');
+assert(landingPage.includes("import BrandLogo from '../BrandLogo';"), 'Landing sections use shared BrandLogo component');
+
+// Free product, no paid plans
+assert(landingPage.includes('No subscription and no credit packs'), 'Landing states the product is free');
 assert(!landingPage.includes('Basic Plan'), 'Paid Basic plan card removed');
 assert(!landingPage.includes('Pro Plan'), 'Paid Pro plan card removed');
 assert(!landingPage.includes('normalizeTopUpOptions'), 'Landing no longer uses top-up catalog helpers');
-assert(landingPage.includes("to=\"/signup\""), 'Signup routes preserved');
-assert(landingPage.includes("to=\"/login\""), 'Login route preserved');
-assert(landingPage.includes('aria-expanded'), 'Mobile menu keeps aria-expanded');
-assert(landingPage.includes('slate-root'), 'Uses Slate light root class');
-assert(!landingPage.includes('components/landing/'), 'Scripted landing demos are removed');
-assert(!existsSync(resolve(projectRoot, 'src/components/landing/HeroProductDemo.jsx')), 'Hero product demo deleted');
-assert(!existsSync(resolve(projectRoot, 'src/components/landing/LessonStudyDemo.jsx')), 'Lesson study demo deleted');
-assert(!landingPage.includes('/redesign/product-mockup'), 'Landing no longer uses the Apple Notes mockup asset');
-assert(landingPage.includes("import BrandLogo from '../components/BrandLogo';"), 'Landing page uses shared BrandLogo component');
+
+// Clean-sheet design
+assert(landingPage.includes('cp-root'), 'Uses the clean-sheet root class');
+assert(landingPage.includes("'Bricolage Grotesque'"), 'Headlines use Bricolage Grotesque');
+assert(indexHtml.includes('family=Bricolage+Grotesque'), 'index.html loads Bricolage Grotesque');
+assert(landingPage.includes('Upload <HeroPdfTile /> the slides.'), 'Hero sentence carries inline artifacts');
+assert(landingPage.includes('SlideCitation'), 'Product mocks show slide citations');
+assert(landingPage.includes('role="tablist"') && landingPage.includes('role="tabpanel"'), 'Study modes are accessible tabs');
+for (const mode of ['LessonPanel', 'QuizPanel', 'ExamPanel', 'TutorPanel']) {
+    assert(landingPage.includes(`const ${mode} =`), `Study mode demo has ${mode}`);
+}
+assert(landingPage.includes('Why:'), 'Quiz demo explains the correct answer');
+assert(landingPage.includes('prefers-reduced-motion: no-preference'), 'Motion only runs when the user allows it');
+assert(landingPage.includes(':focus-visible'), 'Visible keyboard focus');
+for (const retired of ['HeroProductDemo.jsx', 'LessonStudyDemo.jsx', 'HeroDashboardStage.jsx', 'LandingProductPreviews.jsx']) {
+    assert(!existsSync(resolve(landingDir, retired)), `Retired demo ${retired} stays deleted`);
+}
+assert(landingEntry.split('\n').length < 120, 'LandingPage.jsx stays a thin composition of section files');
 assert(!landingPage.includes('/logonew.jpeg'), 'Landing page does not use legacy logo asset');
-assert(!landingPage.includes("rgb(16, 17, 18)"), 'Dark landing palette removed');
 
 assert(existsSync(resolve(projectRoot, 'public/brand/logo.svg')), 'Standard logo asset exists');
 assert(existsSync(resolve(projectRoot, 'public/brand/logo-white.svg')), 'Standard white logo asset exists');
-assert(existsSync(resolve(projectRoot, 'public/redesign/product-mockup.avif')), 'Redesign AVIF mockup exists');
-assert(existsSync(resolve(projectRoot, 'public/redesign/product-mockup.jpg')), 'Redesign JPG mockup fallback exists');
 
 assert(studentDashboard.includes('Continue studying'), 'Dashboard continue CTA present');
 assert(studentDashboard.includes('Upload material'), 'Dashboard upload card present');

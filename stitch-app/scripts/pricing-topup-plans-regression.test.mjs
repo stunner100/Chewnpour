@@ -5,18 +5,22 @@ const root = process.cwd();
 
 const read = async (relativePath) => fs.readFile(path.join(root, relativePath), 'utf8');
 
+// The landing page is split into section files under src/components/landing.
+const landingFiles = [
+  'src/pages/LandingPage.jsx',
+  ...(await fs.readdir(path.join(root, 'src/components/landing'))).sort().map((file) => `src/components/landing/${file}`),
+];
 const [landingSource, billingHttp] = await Promise.all([
-  read('src/pages/LandingPage.jsx'),
+  Promise.all(landingFiles.map(read)).then((sources) => sources.join('\n')),
   read('server/billingHttp.js'),
 ]);
 
 for (const pattern of [
-  'Free forever, no subscription',
-  'Free Plan',
-  'Get Started Free',
+  'No subscription and no credit packs',
+  'Start studying free',
 ]) {
   if (!landingSource.includes(pattern)) {
-    throw new Error(`Expected LandingPage.jsx to include "${pattern}".`);
+    throw new Error(`Expected the landing page to include "${pattern}".`);
   }
 }
 
@@ -28,7 +32,7 @@ for (const pattern of [
   'Pro Plan',
 ]) {
   if (landingSource.includes(pattern)) {
-    throw new Error(`LandingPage.jsx should not include paid pricing leftover "${pattern}".`);
+    throw new Error(`The landing page should not include paid pricing leftover "${pattern}".`);
   }
 }
 

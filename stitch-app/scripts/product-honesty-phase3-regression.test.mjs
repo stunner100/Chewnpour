@@ -3,7 +3,7 @@
  * Run: node scripts/product-honesty-phase3-regression.test.mjs
  */
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
+import { readdirSync, readFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -11,7 +11,11 @@ const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const read = (rel) => readFileSync(join(root, rel), 'utf8');
 
 const dashboard = read('src/pages/StudentDashboard.jsx');
-const landing = read('src/pages/LandingPage.jsx');
+// The landing page is split into section files under src/components/landing.
+const landing = [
+  read('src/pages/LandingPage.jsx'),
+  ...readdirSync(join(root, 'src/components/landing')).sort().map((file) => read(`src/components/landing/${file}`)),
+].join('\n');
 const podcasts = read('src/pages/DashboardPodcasts.jsx');
 const sharePage = read('src/pages/PublicSharedCourse.jsx');
 const app = read('src/App.jsx');
