@@ -54,7 +54,7 @@ export const LandingHeader = ({ onCta }) => (
         </Link>
         <div className="hidden gap-7 text-[15px] font-semibold md:flex">
           {NAV_LINKS.map((link) => (
-            <a key={link.href} href={link.href} className="hover:text-[#3a3a3a]">
+            <a key={link.href} href={link.href} className="inline-flex h-11 items-center hover:text-[#3a3a3a]">
               {link.label}
             </a>
           ))}
@@ -168,15 +168,15 @@ const ProductWindow = () => (
             </span>
             <span className="inline-flex h-9 items-center whitespace-nowrap rounded-full bg-[#f0f0f1] px-3.5">Ask tutor</span>
           </div>
-          {/* On phones the tutor panel is hidden, so the citation shows here instead */}
-          <div className="mt-4 flex flex-col gap-2 rounded-xl bg-[#fafafa] p-3 text-[13px] leading-[1.5] shadow-[inset_0_0_0_1px_#f0f0f1] md:hidden">
+          {/* Below 1024px the tutor panel is hidden, so the citation shows here instead */}
+          <div className="mt-4 flex flex-col gap-2 rounded-xl bg-[#fafafa] p-3 text-[13px] leading-[1.5] shadow-[inset_0_0_0_1px_#f0f0f1] lg:hidden">
             <span className="text-[11px] font-semibold text-[#6b6b70]">AI tutor</span>
             <span>Think of it as a desk, not a filing cabinet. Only a few things fit at once.</span>
             <SlideCitation>Lecture 3 · slide 12</SlideCitation>
           </div>
         </article>
 
-        <aside className="hidden max-w-[320px] flex-[1_1_260px] flex-col gap-2.5 border-l border-[#f0f0f1] bg-[#fafafa] p-5 text-[13px] leading-[1.5] md:flex">
+        <aside className="hidden max-w-[320px] flex-[1_1_260px] flex-col gap-2.5 border-l border-[#f0f0f1] bg-[#fafafa] p-5 text-[13px] leading-[1.5] lg:flex">
           <div className="text-xs font-semibold text-[#6b6b70]">AI tutor · this lesson</div>
           <div className="max-w-[85%] self-end rounded-[14px_14px_4px_14px] bg-[#007AFF] px-3 py-2.5 text-white">
             Explain this like I’m revising tonight
