@@ -78,8 +78,8 @@ export const BeforeAfterSection = () => (
           </div>
           {MASTERY.map((row) => (
             <div key={row.topic} className="flex items-center gap-2.5 text-sm">
-              <span className="flex-1">{row.topic}</span>
-              <span className="h-1.5 w-[90px] rounded-full bg-[#f0f0f1]">
+              <span className="min-w-0 flex-1 whitespace-nowrap">{row.topic}</span>
+              <span className="h-1.5 w-14 flex-none rounded-full bg-[#f0f0f1] sm:w-[90px]">
                 <span className="block h-1.5 rounded-full" style={{ width: `${row.pct}%`, background: row.color }} />
               </span>
               <span className="w-9 text-right tabular-nums text-[#6b6b70]">{row.pct}%</span>

@@ -89,9 +89,9 @@ export const FaqSection = () => (
         <details
           key={item.q}
           open={index === 0}
-          className={`rounded-2xl px-6 py-5 transition-colors hover:bg-[#eeeef0] ${SOFT}`}
+          className={`rounded-2xl transition-colors hover:bg-[#eeeef0] ${SOFT}`}
         >
-          <summary className="flex items-center justify-between gap-4 text-base font-semibold">
+          <summary className="flex min-h-16 items-center justify-between gap-4 rounded-2xl px-6 py-5 text-base font-semibold">
             {item.q}
             <svg
               className="cp-chev flex-none transition-transform"
@@ -106,7 +106,7 @@ export const FaqSection = () => (
               <path d="M6 9l6 6 6-6" />
             </svg>
           </summary>
-          <p className="mb-0 mt-3 text-[15px] leading-[1.55] text-[#52525b]">{item.a}</p>
+          <p className="m-0 -mt-2 px-6 pb-5 text-[15px] leading-[1.55] text-[#52525b]">{item.a}</p>
         </details>
       ))}
     </div>
@@ -184,22 +184,22 @@ export const LandingFooter = () => (
           The study workspace that turns your lecture files into lessons, quizzes and exam practice.
         </p>
       </div>
-      <nav aria-label="Footer" className="flex flex-wrap gap-16 text-[15px]">
-        <div className="flex flex-col gap-2.5">
+      <nav aria-label="Footer" className="flex flex-wrap gap-x-16 gap-y-6 text-[15px]">
+        <div className="flex flex-col md:gap-2.5">
           <span className="text-[13px] text-[#adadad]">Product</span>
-          <a href="#features" className="hover:opacity-80">Features</a>
-          <a href="#modes" className="hover:opacity-80">Study modes</a>
-          <Link to="/past-questions" className="hover:opacity-80">Past questions</Link>
+          <a href="#features" className="flex min-h-11 items-center hover:opacity-80 md:min-h-0">Features</a>
+          <a href="#modes" className="flex min-h-11 items-center hover:opacity-80 md:min-h-0">Study modes</a>
+          <Link to="/past-questions" className="flex min-h-11 items-center hover:opacity-80 md:min-h-0">Past questions</Link>
         </div>
-        <div className="flex flex-col gap-2.5">
+        <div className="flex flex-col md:gap-2.5">
           <span className="text-[13px] text-[#adadad]">Help</span>
-          <a href="#faq" className="hover:opacity-80">FAQ</a>
-          <Link to="/login" className="hover:opacity-80">Log in</Link>
+          <a href="#faq" className="flex min-h-11 items-center hover:opacity-80 md:min-h-0">FAQ</a>
+          <Link to="/login" className="flex min-h-11 items-center hover:opacity-80 md:min-h-0">Log in</Link>
         </div>
-        <div className="flex flex-col gap-2.5">
+        <div className="flex flex-col md:gap-2.5">
           <span className="text-[13px] text-[#adadad]">Legal</span>
-          <Link to="/privacy" className="hover:opacity-80">Privacy</Link>
-          <Link to="/terms" className="hover:opacity-80">Terms</Link>
+          <Link to="/privacy" className="flex min-h-11 items-center hover:opacity-80 md:min-h-0">Privacy</Link>
+          <Link to="/terms" className="flex min-h-11 items-center hover:opacity-80 md:min-h-0">Terms</Link>
         </div>
       </nav>
     </div>
