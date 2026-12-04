@@ -8,7 +8,7 @@ const read = (relativePath) => fs.readFile(path.join(root, relativePath), 'utf8'
 const [
   dashboard,
   progressPage,
-  progressContinueCard,
+  progressPlan,
   progressServer,
   topicNotes,
   courseHttp,
@@ -20,7 +20,7 @@ const [
 ] = await Promise.all([
   read('src/pages/StudentDashboard.jsx'),
   read('src/pages/StudyProgressMastery.jsx'),
-  read('src/components/progress/ContinueLearningCard.jsx'),
+  read('src/lib/studyProgressView.js'),
   read('server/progress.js'),
   read('server/topicNotes.js'),
   read('server/courseHttp.js'),
@@ -67,8 +67,8 @@ if (!/recordStudyActivity/.test(hub)) {
 if (!/onPlay/.test(player)) {
   throw new Error('Podcast player must notify when playback starts.');
 }
-if (!/resumeActivityCopy\(resumeTarget\)/.test(progressPage) || !/resumeTarget\.href/.test(progressContinueCard)) {
-  throw new Error('Progress continue-learning card must use the activity-aware resume href.');
+if (!/resumeActivityCopy\(resumeTarget\)/.test(progressPage) || !/href: resumeTarget\.href/.test(progressPlan)) {
+  throw new Error('Progress study plan must use the activity-aware resume href.');
 }
 if (!/shouldResume/.test(examMode) || !/get\('resume'\) === '1'/.test(examMode)) {
   throw new Error('Exam mode must resume an in-progress exam from the dashboard.');

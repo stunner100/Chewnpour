@@ -4,7 +4,27 @@ import { listCoursesForUser } from "./courses.js";
 import { buildResumeTarget, pickResumeProgressRow } from "./resumeTarget.js";
 import { splitLessonChecks } from "./studyPosition.js";
 
-const toDayIndex = (timestampMs) => Math.floor(Number(timestampMs) / (1000 * 60 * 60 * 24));
+const DAY_MS = 1000 * 60 * 60 * 24;
+const toDayIndex = (timestampMs) => Math.floor(Number(timestampMs) / DAY_MS);
+const dayKey = (dayIndex) => new Date(dayIndex * DAY_MS).toISOString().slice(0, 10);
+// Enough days to fill this month's and last month's calendars.
+const ACTIVITY_WINDOW_DAYS = 62;
+
+// Study days as UTC "YYYY-MM-DD" keys, the same days the streak counts.
+export const buildStudyActivity = (timestamps, now = Date.now()) => {
+    const todayIndex = toDayIndex(now);
+    const days = new Set();
+    for (const value of timestamps) {
+        const index = toDayIndex(value);
+        if (Number.isFinite(index) && index <= todayIndex && todayIndex - index < ACTIVITY_WINDOW_DAYS) {
+            days.add(index);
+        }
+    }
+    return {
+        today: dayKey(todayIndex),
+        days: Array.from(days).sort((a, b) => a - b).map(dayKey),
+    };
+};
 
 const computeStreakDays = (timestamps) => {
     const uniqueDays = new Set(
@@ -122,10 +142,11 @@ export const getProgressSnapshotForUser = async (userId) => {
         ...attempts.map((row) => String(row.topic_id)),
         ...completedTopicIds,
     ]);
-    const streakDays = computeStreakDays([
+    const studyTimestamps = [
         ...attempts.map((row) => new Date(row.created_at).getTime()),
         ...completedLessons.map((row) => new Date(row.completed_at).getTime()),
-    ]);
+    ];
+    const streakDays = computeStreakDays(studyTimestamps);
 
     let totalScore = 0;
     let totalQuestions = 0;
@@ -147,6 +168,8 @@ export const getProgressSnapshotForUser = async (userId) => {
             topicBest.set(key, {
                 topicId: key,
                 title: attempt.topic_title || "Untitled topic",
+                courseId: attempt.course_id || null,
+                courseTitle: attempt.course_title || "",
                 best: pct,
             });
         }
@@ -268,6 +291,7 @@ export const getProgressSnapshotForUser = async (userId) => {
             }
             : null,
         courses: coursesWithProgress,
+        activity: buildStudyActivity(studyTimestamps),
         resumeTarget,
         conceptReviewQueue: { items: [] },
     };

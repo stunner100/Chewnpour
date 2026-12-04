@@ -39,41 +39,36 @@ requireIncludes(
 );
 requireIncludes(
   dashboardSource,
-  'mt-6 grid min-w-0 gap-4 lg:grid-cols-2',
-  'Recent materials grid must allow shrinking so long filenames do not overflow',
+  'mt-10 grid min-w-0 gap-x-6 gap-y-10 lg:grid-cols-[minmax(0,1fr)_300px]',
+  'Courses and recent materials grid must allow shrinking so long filenames do not overflow',
 );
 requireIncludes(
   dashboardSource,
-  'min-w-0 overflow-hidden rounded-[24px] border border-border-subtle bg-surface p-6 shadow-sm',
-  'Recent materials card must clip to the column instead of expanding it',
+  'mt-4 grid min-w-0 gap-4 lg:grid-cols-[minmax(0,1fr)_300px]',
+  'Jump back in and streak row must allow shrinking on phones',
 );
 requireIncludes(
   dashboardSource,
-  'flex min-h-14 min-w-0 items-center justify-between gap-3 py-3',
-  'Recent materials rows must shrink so Open stays on-screen',
+  '<section className="min-w-0 overflow-hidden" aria-labelledby="home-materials">',
+  'Recent materials must clip to the column instead of expanding it',
 );
 requireIncludes(
   dashboardSource,
-  'shrink-0 text-body-sm font-semibold text-primary hover:text-primary-hover',
+  'className="flex min-h-16 min-w-0 items-center gap-3 py-3"',
+  'Recent materials rows must shrink so long names truncate',
+);
+requireIncludes(
+  dashboardSource,
+  'block truncate font-semibold text-text-primary',
+  'Recent material names must truncate instead of stretching the row',
+);
+requireIncludes(
+  dashboardSource,
+  'shrink-0 text-body-sm font-semibold text-text-secondary hover:text-text-primary',
   'View library must stay visible instead of being clipped off the right edge',
 );
-requireIncludes(
-  dashboardSource,
-  'flex min-h-12 min-w-0 items-center gap-2 rounded-2xl bg-surface-soft',
-  'Quick action tiles must shrink instead of overflowing the card',
-);
-requireIncludes(
-  dashboardSource,
-  '<span className="min-w-0 truncate">{action.label}</span>',
-  'Quick action labels must truncate instead of stretching the grid',
-);
-requireIncludes(
-  dashboardSource,
-  'Active recall beats re-reading. Five minutes now surfaces what still needs work.',
-  'Recommended copy must remain in the Quick actions card',
-);
 if (!dashboardSource.includes('[overflow-wrap:anywhere]')) {
-  throw new Error('Recommended copy must wrap instead of clipping at the card edge');
+  throw new Error('Long course and topic titles must wrap instead of clipping at the card edge');
 }
 
 requireIncludes(

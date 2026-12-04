@@ -42,7 +42,7 @@ assert.doesNotMatch(exam, /from ['"]convex\//i, 'ExamMode must stay Convex-free'
 
 assert.match(sidebar, /title: 'Timed exams'/, 'Sidebar must include Timed exams');
 assert.match(sidebar, /url: '\/dashboard\/exam'/, 'Sidebar Exam must point at /dashboard/exam');
-assert.match(dashboard, /to: '\/dashboard\/exam'/, 'Dashboard quick actions must include Exam');
+assert.match(dashboard, /to=\{`\/dashboard\/exam\?courseId=\$\{encodeURIComponent\(course\.id\)\}`\}/, 'Dashboard course cards must link to a timed exam');
 assert.match(mobileNav, /path: '\/dashboard\/exam'/, 'Mobile more menu must include Exam');
 assert.match(commandPalette, /value: '\/dashboard\/exam'/, 'Command palette must include Exam');
 
