@@ -1,29 +1,30 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import { useAuth } from '../contexts/AuthContext';
 import { resumeActivityCopy } from '../lib/resumeActivity';
-import ContinueLearningCard from '../components/progress/ContinueLearningCard';
-import ActivityStatsRow from '../components/progress/ActivityStatsRow';
-import CourseProgressList from '../components/progress/CourseProgressList';
-import TopicPerformanceList from '../components/progress/TopicPerformanceList';
+import { buildStudyPlan, buildTopicStrength } from '../lib/studyProgressView';
+import StrengthSummary from '../components/progress/StrengthSummary';
+import TopicStrengthList from '../components/progress/TopicStrengthList';
+import StudyPlanCard from '../components/progress/StudyPlanCard';
+import StudyCalendar from '../components/progress/StudyCalendar';
 import ProgressSkeleton from '../components/progress/ProgressSkeleton';
-import { DailyActivityCalendarWidget } from '../components/opensource-ui/DailyActivityCalendarWidget';
-import { ProgressRingCard } from '../components/opensource-ui/ProgressRingCard';
 
-const EMPTY_LIST = [];
+const clampPercent = (value) => Math.max(0, Math.min(100, Math.round(Number(value) || 0)));
 
 /**
- * /dashboard/progress — a calm, truthful view of the learning journey.
- * Sections, in order: continue learning, courses, topic performance, activity.
+ * /dashboard/progress: how well each quizzed topic has stuck, what to study
+ * next, and the days you studied.
  */
 const StudyProgressMastery = () => {
     const { user } = useAuth();
     const [progress, setProgress] = useState(null);
+    const [review, setReview] = useState(null);
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState('');
 
     useEffect(() => {
         if (!user?.id) {
             setProgress(null);
+            setReview(null);
             setLoading(false);
             return undefined;
         }
@@ -33,16 +34,24 @@ const StudyProgressMastery = () => {
         setError('');
         (async () => {
             try {
-                const response = await fetch('/api/progress', {
-                    method: 'GET',
-                    credentials: 'include',
-                    headers: { Accept: 'application/json' },
-                });
+                const [response, reviewResponse] = await Promise.all([
+                    fetch('/api/progress', {
+                        method: 'GET',
+                        credentials: 'include',
+                        headers: { Accept: 'application/json' },
+                    }),
+                    // Optional: the plan still shows without due reviews.
+                    fetch('/api/review', { credentials: 'include', headers: { Accept: 'application/json' } }).catch(() => null),
+                ]);
                 const payload = await response.json().catch(() => ({}));
+                const reviewPayload = reviewResponse?.ok ? await reviewResponse.json().catch(() => ({})) : {};
                 if (!response.ok) {
                     throw new Error(payload?.error || `Failed to load progress (${response.status})`);
                 }
-                if (!cancelled) setProgress(payload.progress || null);
+                if (!cancelled) {
+                    setProgress(payload.progress || null);
+                    setReview(reviewPayload?.review || null);
+                }
             } catch (err) {
                 console.error('Failed to load progress:', err);
                 if (!cancelled) {
@@ -59,43 +68,32 @@ const StudyProgressMastery = () => {
         };
     }, [user?.id]);
 
+    const strength = useMemo(() => buildTopicStrength(progress?.performanceInsights), [progress]);
+
     if (loading) return <ProgressSkeleton />;
 
     const userStats = progress?.stats || null;
-    const performanceInsights = progress?.performanceInsights || null;
     const resumeTarget = progress?.resumeTarget || null;
-    const resumeCopy = resumeActivityCopy(resumeTarget);
-    const courses = progress?.courses || EMPTY_LIST;
-
+    const weakest = strength.rows.find((row) => row.bucket === 'needsWork') || null;
+    const plan = buildStudyPlan({
+        reviewDueCount: review?.dueCount,
+        resumeTarget,
+        resumeCopy: resumeActivityCopy(resumeTarget),
+        weakest,
+    });
     const streakDays = Math.max(0, Math.round(Number(userStats?.streakDays || 0)));
-    const topicsStudied = Math.max(0, Math.round(Number(userStats?.topics || 0)));
-    const quizAverage = Math.max(
-        0,
-        Math.min(
-            100,
-            Math.round(Number(performanceInsights?.overallPreparedness ?? userStats?.accuracy ?? 0)),
-        ),
-    );
-    const todayDay = new Date().getDate();
-    const streakActiveDays = Array.from(
-        { length: Math.min(streakDays, todayDay) },
-        (_, index) => todayDay - index,
-    );
-    const courseStages = courses.slice(0, 3).map((course) => ({
-        label: String(course.title || 'Course').slice(0, 14),
-        value: Math.max(0, Math.min(100, Math.round(Number(course.progress || 0)))),
-        color: 'bg-primary',
-    }));
+    const quizAverage = clampPercent(progress?.performanceInsights?.overallPreparedness ?? userStats?.accuracy ?? 0);
+    const lessonsCompleted = Math.max(0, Math.round(Number(userStats?.lessonsCompleted || 0)));
 
     return (
-        <div className="min-h-[calc(100dvh-4rem)] bg-background-light px-4 py-8 md:px-8 md:py-10">
-            <div className="mx-auto flex max-w-3xl flex-col gap-8">
+        <div className="min-h-[calc(100dvh-4rem)] min-w-0 max-w-full bg-background-light px-4 py-8 md:px-8 md:py-10">
+            <div className="mx-auto flex w-full min-w-0 max-w-6xl flex-col gap-6">
                 <header>
-                    <h1 className="font-display text-display-md font-bold tracking-[-0.02em] text-text-primary md:text-display-lg">
+                    <h1 className="font-grotesk text-[34px] font-extrabold leading-[1.05] tracking-[-0.02em] text-text-primary md:text-[44px]">
                         Progress
                     </h1>
                     <p className="mt-2 max-w-2xl text-body-md text-text-secondary">
-                        Pick up where you left off and see how your study practice is going.
+                        How well each topic has stuck, and what to study next.
                     </p>
                     {error ? (
                         <p
@@ -107,35 +105,22 @@ const StudyProgressMastery = () => {
                     ) : null}
                 </header>
 
-                <ContinueLearningCard resumeTarget={resumeTarget} resumeCopy={resumeCopy} />
+                <StrengthSummary strength={strength} weakest={weakest} />
 
-                <CourseProgressList courses={courses} />
-
-                <TopicPerformanceList performanceInsights={performanceInsights} />
-
-                <ActivityStatsRow
-                    streakDays={streakDays}
-                    topicsStudied={topicsStudied}
-                    quizAverage={quizAverage}
-                />
-
-                <section className="grid gap-4 sm:grid-cols-[auto_1fr] sm:items-start">
-                    <DailyActivityCalendarWidget
-                        activeDays={streakActiveDays}
-                        highlightDay={todayDay}
-                    />
-                    <ProgressRingCard
-                        className="w-full max-w-none border-border-subtle shadow-sm"
-                        title="Quiz average"
-                        progress={quizAverage}
-                        progressLabel="Best scores"
-                        ringStartColor="#007AFF"
-                        ringEndColor="#5AC8FA"
-                        stages={courseStages.length > 0
-                            ? courseStages
-                            : [{ label: 'Quizzes', value: quizAverage, color: 'bg-primary' }]}
-                    />
-                </section>
+                <div className="grid min-w-0 items-start gap-6 lg:grid-cols-[minmax(0,1fr)_340px]">
+                    <div className="flex min-w-0 flex-col gap-6">
+                        {strength.total > 0 ? <TopicStrengthList strength={strength} /> : null}
+                        <StudyCalendar
+                            activity={progress?.activity}
+                            streakDays={streakDays}
+                            quizAverage={quizAverage}
+                            lessonsCompleted={lessonsCompleted}
+                        />
+                    </div>
+                    <div className="lg:sticky lg:top-6">
+                        <StudyPlanCard plan={plan} />
+                    </div>
+                </div>
             </div>
         </div>
     );

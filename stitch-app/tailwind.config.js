@@ -179,6 +179,8 @@ export default {
                 display: ['"Plus Jakarta Sans"', "system-ui", "sans-serif"],
                 body: ['"Plus Jakarta Sans"', "system-ui", "sans-serif"],
                 mono: ['"JetBrains Mono"', '"Fira Code"', "monospace"],
+                // Headline face shared with the landing page; loaded in index.html.
+                grotesk: ['"Bricolage Grotesque"', '"Plus Jakarta Sans"', "system-ui", "sans-serif"],
                 "headline-sm": ['"Plus Jakarta Sans"', "system-ui", "sans-serif"],
                 "headline-md": ['"Plus Jakarta Sans"', "system-ui", "sans-serif"],
                 "body-base": ['"Plus Jakarta Sans"', "system-ui", "sans-serif"],
