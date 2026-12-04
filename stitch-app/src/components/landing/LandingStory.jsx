@@ -98,7 +98,7 @@ export const BeforeAfterSection = () => (
       </div>
     </div>
 
-    <ol className="m-0 mt-14 grid list-none grid-cols-[repeat(auto-fit,minmax(260px,1fr))] gap-8 p-0">
+    <ol className="m-0 mt-14 grid list-none grid-cols-1 gap-8 p-0 md:grid-cols-3">
       {STEPS.map((step, index) => (
         <li key={step.title}>
           <span className="inline-flex rounded-lg px-2 py-1 text-xs font-semibold shadow-[inset_0_0_0_1.5px_#141414]">

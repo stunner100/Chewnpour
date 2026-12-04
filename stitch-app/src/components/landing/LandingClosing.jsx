@@ -185,21 +185,21 @@ export const LandingFooter = () => (
         </p>
       </div>
       <nav aria-label="Footer" className="flex flex-wrap gap-x-16 gap-y-6 text-[15px]">
-        <div className="flex flex-col md:gap-2.5">
+        <div className="flex flex-col lg:gap-2.5">
           <span className="text-[13px] text-[#adadad]">Product</span>
-          <a href="#features" className="flex min-h-11 items-center hover:opacity-80 md:min-h-0">Features</a>
-          <a href="#modes" className="flex min-h-11 items-center hover:opacity-80 md:min-h-0">Study modes</a>
-          <Link to="/past-questions" className="flex min-h-11 items-center hover:opacity-80 md:min-h-0">Past questions</Link>
+          <a href="#features" className="flex min-h-11 items-center hover:opacity-80 lg:min-h-0">Features</a>
+          <a href="#modes" className="flex min-h-11 items-center hover:opacity-80 lg:min-h-0">Study modes</a>
+          <Link to="/past-questions" className="flex min-h-11 items-center hover:opacity-80 lg:min-h-0">Past questions</Link>
         </div>
-        <div className="flex flex-col md:gap-2.5">
+        <div className="flex flex-col lg:gap-2.5">
           <span className="text-[13px] text-[#adadad]">Help</span>
-          <a href="#faq" className="flex min-h-11 items-center hover:opacity-80 md:min-h-0">FAQ</a>
-          <Link to="/login" className="flex min-h-11 items-center hover:opacity-80 md:min-h-0">Log in</Link>
+          <a href="#faq" className="flex min-h-11 items-center hover:opacity-80 lg:min-h-0">FAQ</a>
+          <Link to="/login" className="flex min-h-11 items-center hover:opacity-80 lg:min-h-0">Log in</Link>
         </div>
-        <div className="flex flex-col md:gap-2.5">
+        <div className="flex flex-col lg:gap-2.5">
           <span className="text-[13px] text-[#adadad]">Legal</span>
-          <Link to="/privacy" className="flex min-h-11 items-center hover:opacity-80 md:min-h-0">Privacy</Link>
-          <Link to="/terms" className="flex min-h-11 items-center hover:opacity-80 md:min-h-0">Terms</Link>
+          <Link to="/privacy" className="flex min-h-11 items-center hover:opacity-80 lg:min-h-0">Privacy</Link>
+          <Link to="/terms" className="flex min-h-11 items-center hover:opacity-80 lg:min-h-0">Terms</Link>
         </div>
       </nav>
     </div>
