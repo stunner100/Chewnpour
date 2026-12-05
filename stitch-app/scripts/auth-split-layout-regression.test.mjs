@@ -74,7 +74,14 @@ assert.match(login, /className="-mb-2 -mt-4 inline-flex min-h-11 items-center te
 // Phones: tighter vertical rhythm so Create account sits near the first screen.
 assert.match(layout, /px-5 pb-6 pt-3 sm:px-12 sm:py-9/);
 assert.match(layout, /py-3 sm:py-8/);
-assert.match(signUp, /<form className="flex flex-col gap-4 sm:gap-5"/);
+assert.match(signUp, /<form className="flex flex-col gap-4 sm:gap-5 \[@media\(max-height:820px\)\]:gap-3"/);
+// Landscape tablets (1024x768): the panel steps down below xl and shows two
+// preview cards, and short screens get compact spacing so Create account
+// stays on the first screen.
+assert.match(layout, /px-10 py-12 lg:flex xl:gap-9 xl:px-14 xl:py-16/);
+assert.match(layout, /text-\[36px\] font-extrabold xl:text-\[44px\]/);
+assert.match(layout, /\[&>\*:nth-child\(n\+3\)\]:hidden xl:\[&>\*:nth-child\(n\+3\)\]:flex \[@media\(max-height:820px\)\]:\[&>\*:nth-child\(n\+3\)\]:hidden/);
+assert.match(layout, /lg:max-w-\[50%\] \[@media\(max-height:820px\)\]:py-4/);
 
 // ── layout: fields announce errors, tabs are links with aria-current ──
 assert.match(layout, /aria-invalid=\{error \? 'true' : undefined\}/);
