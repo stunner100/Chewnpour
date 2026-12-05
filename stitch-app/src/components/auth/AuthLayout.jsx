@@ -103,6 +103,33 @@ const AuthLayout = ({ panelTitle, panelSubtitle, panel, children }) => (
     </div>
 );
 
+/**
+ * One centred card on a soft page, for single-task account screens
+ * (password reset). Same logo position as AuthLayout.
+ */
+export const AuthCardLayout = ({ children }) => (
+    <div className="flex min-h-dvh flex-col bg-[#f4f4f5] px-4 py-3 font-body text-[#141414] sm:px-12 sm:py-9">
+        <Link to="/" className="inline-flex min-h-11 items-center self-start" aria-label="ChewnPour home">
+            <BrandLogo size={28} decorative />
+        </Link>
+        <main className="flex flex-1 items-center justify-center py-6 sm:py-10">
+            <div className="flex w-full max-w-[440px] flex-col gap-5 rounded-[28px] bg-white p-6 sm:p-10">{children}</div>
+        </main>
+    </div>
+);
+
+// Icon tile at the top of a card: mail (sent), lock (new password), alert (expired).
+export const CardIcon = ({ name, tone = 'neutral' }) => (
+    <span
+        className={`flex size-14 items-center justify-center rounded-[18px] ${
+            tone === 'blue' ? 'bg-[#E8F2FF] text-[#0058c4]' : tone === 'red' ? 'bg-[#FDECEC] text-[#a4161a]' : 'bg-[#f4f4f5] text-[#141414]'
+        }`}
+        aria-hidden="true"
+    >
+        <AppIcon name={name} className="text-[26px]" />
+    </span>
+);
+
 // Sign up / Log in switch. They are two pages, so these are links.
 export const AuthTabs = ({ active }) => (
     <nav aria-label="Account" className="flex gap-1 rounded-full bg-[#f4f4f5] p-1">

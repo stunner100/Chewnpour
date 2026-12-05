@@ -106,6 +106,18 @@ const Login = () => {
         return `${pathname}${search}${hash}`;
     })();
 
+    // Messages handed over by a redirect (password reset), shown once.
+    useEffect(() => {
+        const incomingToast = routerLocation.state?.watermelonToast;
+        if (!incomingToast?.message) return undefined;
+        const { watermelonToast: _shown, ...nextState } = routerLocation.state ?? {};
+        const timeoutId = window.setTimeout(() => {
+            watermelonToast(String(incomingToast.message), { type: incomingToast.type || 'info' });
+            navigate(`${routerLocation.pathname}${routerLocation.search}`, { replace: true, state: nextState });
+        }, 0);
+        return () => window.clearTimeout(timeoutId);
+    }, [routerLocation.pathname, routerLocation.search, routerLocation.state, navigate]);
+
     useEffect(() => {
         if (!awaitingSession || authLoading || !user) return;
         setAwaitingSession(false);
