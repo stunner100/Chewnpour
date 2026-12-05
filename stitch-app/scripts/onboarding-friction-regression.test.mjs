@@ -24,7 +24,7 @@ for (const pattern of [
 }
 
 for (const pattern of [
-  'const EMAIL_PATTERN',
+  'validateSignUp(',
   'id="signup-name"',
   'id="signup-email"',
   'id="signup-password"',

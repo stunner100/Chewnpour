@@ -12,12 +12,12 @@ const login = readFileSync(join(root, 'src/pages/Login.jsx'), 'utf8');
 const signup = readFileSync(join(root, 'src/pages/SignUp.jsx'), 'utf8');
 const app = readFileSync(join(root, 'src/App.jsx'), 'utf8');
 
-assert.match(login, /Your AI\{\s*' '\s*\}/, 'login H1 must keep a space after "Your AI"');
-assert.match(login, /<\/span>\{\s*' '\s*\}/, 'login H1 must keep a space after "study"');
-assert.doesNotMatch(login, /Your AI\s*\n\s*<br \/>\s*\n\s*<span[^>]*>study<\/span>\s*\n\s*<br \/>/, 'login must not stack AI/study/br without spaces');
-
-assert.match(signup, /Study\{\s*' '\s*\}/, 'signup H1 must keep a space after "Study"');
-assert.match(signup, /<\/span>\{\s*' '\s*\}/, 'signup H1 must keep a space after "smarter,"');
+// The H1 is one plain string per page (no <br /> stacks that drop spaces).
+assert.match(login, /<AuthHeading title="Welcome back"/, 'login H1 is one readable string');
+assert.match(signup, /title="Create your free account"/, 'signup H1 is one readable string');
+for (const source of [login, signup]) {
+    assert.doesNotMatch(source, /<h1[^>]*>[\s\S]*?<br \/>/, 'auth H1 must not stack words with <br />');
+}
 
 assert.match(app, /import AppIcon from ['"].*AppIcon['"]/, 'App.jsx must import AppIcon for NotFound');
 assert.doesNotMatch(app, /path="\/(dashboard\/)?kids/, 'kids routes are removed, not wired (QA C-1)');
