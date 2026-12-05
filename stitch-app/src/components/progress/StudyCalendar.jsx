@@ -25,7 +25,7 @@ const StudyCalendar = ({ activity, streakDays, quizAverage, lessonsCompleted }) 
                             onClick={() => setMonthOffset(-1)}
                             disabled={monthOffset === -1}
                             aria-label="Previous month"
-                            className="inline-flex size-9 items-center justify-center rounded-full border border-border-subtle text-text-primary disabled:opacity-35"
+                            className="inline-flex size-11 items-center justify-center rounded-full border border-border-subtle text-text-primary disabled:opacity-35"
                         >
                             <AppIcon name="chevron_left" className="text-[18px]" aria-hidden="true" />
                         </button>
@@ -34,7 +34,7 @@ const StudyCalendar = ({ activity, streakDays, quizAverage, lessonsCompleted }) 
                             onClick={() => setMonthOffset(0)}
                             disabled={monthOffset === 0}
                             aria-label="Next month"
-                            className="inline-flex size-9 items-center justify-center rounded-full border border-border-subtle text-text-primary disabled:opacity-35"
+                            className="inline-flex size-11 items-center justify-center rounded-full border border-border-subtle text-text-primary disabled:opacity-35"
                         >
                             <AppIcon name="chevron_right" className="text-[18px]" aria-hidden="true" />
                         </button>

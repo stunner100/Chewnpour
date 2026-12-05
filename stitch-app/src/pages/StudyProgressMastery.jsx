@@ -117,7 +117,7 @@ const StudyProgressMastery = () => {
                             lessonsCompleted={lessonsCompleted}
                         />
                     </div>
-                    <div className="lg:sticky lg:top-6">
+                    <div className="order-first lg:sticky lg:top-6 lg:order-none">
                         <StudyPlanCard plan={plan} />
                     </div>
                 </div>

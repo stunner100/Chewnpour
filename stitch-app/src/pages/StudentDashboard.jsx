@@ -249,12 +249,12 @@ const CourseCard = ({ course, progressCourse }) => {
         {notStarted > 0 ? ` · ${notStarted} not started` : ' · all studied'}
       </p>
       <div className="mt-auto flex flex-wrap gap-2 pt-4">
-        <Link to={courseHref(course)} className="inline-flex min-h-9 items-center rounded-full bg-surface px-3.5 text-body-sm font-semibold text-text-primary">
+        <Link to={courseHref(course)} className="inline-flex min-h-11 items-center rounded-full bg-surface px-4 text-body-sm font-semibold text-text-primary">
           Open course
         </Link>
         <Link
           to={`/dashboard/exam?courseId=${encodeURIComponent(course.id)}`}
-          className="inline-flex min-h-9 items-center rounded-full bg-surface px-3.5 text-body-sm font-semibold text-text-primary"
+          className="inline-flex min-h-11 items-center rounded-full bg-surface px-4 text-body-sm font-semibold text-text-primary"
         >
           Timed exam
         </Link>
@@ -457,7 +457,7 @@ const StudentDashboard = () => {
           <section className="min-w-0" aria-labelledby="home-courses">
             <div className="flex min-w-0 items-center justify-between gap-3">
               <h2 id="home-courses" className="text-lg font-bold text-text-primary">Your courses</h2>
-              <Link to="/dashboard/lessons" className="shrink-0 text-body-sm font-semibold text-text-secondary hover:text-text-primary">
+              <Link to="/dashboard/lessons" className="-my-2 inline-flex min-h-11 min-w-11 shrink-0 items-center justify-end text-body-sm font-semibold text-text-secondary hover:text-text-primary">
                 See all
               </Link>
             </div>
@@ -483,7 +483,7 @@ const StudentDashboard = () => {
           <section className="min-w-0 overflow-hidden" aria-labelledby="home-materials">
             <div className="flex min-w-0 items-center justify-between gap-3">
               <h2 id="home-materials" className="min-w-0 text-lg font-bold text-text-primary">Recent materials</h2>
-              <Link to="/dashboard/library" className="shrink-0 text-body-sm font-semibold text-text-secondary hover:text-text-primary">
+              <Link to="/dashboard/library" className="-my-2 inline-flex min-h-11 min-w-11 shrink-0 items-center justify-end text-body-sm font-semibold text-text-secondary hover:text-text-primary">
                 View library
               </Link>
             </div>

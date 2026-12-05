@@ -33,7 +33,7 @@ const TopicStrengthList = ({ strength }) => {
                                     setSelected(bucket.id);
                                     setExpanded(false);
                                 }}
-                                className={`min-h-9 rounded-full px-3.5 text-body-sm font-semibold transition-colors ${
+                                className={`min-h-11 rounded-full px-4 text-body-sm font-semibold transition-colors ${
                                     active
                                         ? 'bg-inverse-surface text-inverse-on-surface dark:bg-primary dark:text-white'
                                         : 'bg-surface-soft text-text-secondary hover:text-text-primary'
@@ -53,7 +53,7 @@ const TopicStrengthList = ({ strength }) => {
                 <ul className="mt-3 divide-y divide-border-subtle">
                     {visible.map((row) => (
                         <li key={row.topicId}>
-                            <Link to={topicStudyHref(row.topicId)} className="grid min-h-14 grid-cols-[minmax(0,1fr)_auto] items-center gap-4 py-3 sm:grid-cols-[minmax(0,1fr)_160px_44px]">
+                            <Link to={topicStudyHref(row.topicId)} className="grid min-h-14 grid-cols-[minmax(0,1fr)_auto] items-center gap-x-4 gap-y-2 py-3 sm:grid-cols-[minmax(0,1fr)_160px_44px]">
                                 <span className="min-w-0">
                                     <span className="block truncate font-semibold text-text-primary">{row.title}</span>
                                     {row.courseTitle ? (
@@ -63,7 +63,7 @@ const TopicStrengthList = ({ strength }) => {
                                     ) : null}
                                 </span>
                                 <span
-                                    className="hidden h-1.5 overflow-hidden rounded-full bg-surface-soft sm:block"
+                                    className="order-last col-span-2 block h-1.5 overflow-hidden rounded-full bg-surface-soft sm:order-none sm:col-span-1"
                                     role="progressbar"
                                     aria-label={`${row.title} best score`}
                                     aria-valuenow={row.best}
