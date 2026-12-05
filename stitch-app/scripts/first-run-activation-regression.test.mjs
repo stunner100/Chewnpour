@@ -43,10 +43,11 @@ requireExcludes(dashboard, 'Finish setting up your profile', 'StudentDashboard.j
 requireExcludes(dashboard, 'Complete profile', 'StudentDashboard.jsx');
 requireExcludes(dashboard, 'onboardingCompleted === true', 'StudentDashboard.jsx');
 
-requireIncludes(signUp, 'Continue with Google', 'SignUp.jsx');
+requireIncludes(signUp, '<GoogleButton onClick={handleGoogleSignIn}', 'SignUp.jsx');
+requireIncludes(await read('src/components/auth/AuthLayout.jsx'), 'Continue with Google', 'AuthLayout.jsx');
 requireIncludes(signUp, 'id="signup-name"', 'SignUp.jsx');
 requireIncludes(signUp, '{ name: trimmedName }', 'SignUp.jsx');
-requireIncludes(signUp, 'Upload slides, get lessons', 'SignUp.jsx');
+requireIncludes(signUp, 'Upload a lecture file and get your first lesson in a few minutes.', 'SignUp.jsx');
 requireExcludes(signUp, 'Continue with Email', 'SignUp.jsx');
 requireExcludes(signUp, 'free credit', 'SignUp.jsx');
 requireExcludes(signUp, 'Join your campus community', 'SignUp.jsx');

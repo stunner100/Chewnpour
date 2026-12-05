@@ -53,8 +53,12 @@ if (!publicShellSource.includes("const PAGE_BG = '#F9F9F9'") && !publicShellSour
   throw new Error('PublicShell should use the light product background.');
 }
 
-if (!signUpSource.includes("import PublicShell from '../components/PublicShell'")) {
-  throw new Error('SignUp should reuse PublicShell so auth stays on the light product theme.');
+const authLayoutSource = await fs.readFile(path.join(root, 'src/components/auth/AuthLayout.jsx'), 'utf8');
+if (!signUpSource.includes("from '../components/auth/AuthLayout'")) {
+  throw new Error('SignUp should use AuthLayout so auth stays on the light product theme.');
+}
+if (!authLayoutSource.includes('flex min-h-dvh bg-white')) {
+  throw new Error('AuthLayout should keep auth on a white page.');
 }
 
 for (const snippet of [
