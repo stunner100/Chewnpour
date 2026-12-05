@@ -68,6 +68,13 @@ assert.match(login, /autoComplete="current-password"/);
 assert.match(login, /if \(!awaitingSession \|\| authLoading \|\| !user\) return;/);
 assert.match(login, /\} else \{\n\s*setAwaitingSession\(true\);\n\s*\}/);
 assert.equal((login.match(/navigate\(redirectTarget, \{/g) || []).length, 1, 'only the session effect navigates');
+// The Forgot password tap area (44px) must not cover the top of the password
+// input 8px below its label row: it extends 16px up and only 8px down.
+assert.match(login, /className="-mb-2 -mt-4 inline-flex min-h-11 items-center text-\[13px\]/);
+// Phones: tighter vertical rhythm so Create account sits near the first screen.
+assert.match(layout, /px-5 pb-6 pt-3 sm:px-12 sm:py-9/);
+assert.match(layout, /py-3 sm:py-8/);
+assert.match(signUp, /<form className="flex flex-col gap-4 sm:gap-5"/);
 
 // ── layout: fields announce errors, tabs are links with aria-current ──
 assert.match(layout, /aria-invalid=\{error \? 'true' : undefined\}/);

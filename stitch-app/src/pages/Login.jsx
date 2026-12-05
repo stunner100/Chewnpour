@@ -231,7 +231,7 @@ const Login = () => {
             <GoogleButton onClick={handleGoogleSignIn} disabled={loading} />
             <AuthDivider />
 
-            <form className="flex flex-col gap-5" onSubmit={handleSubmit}>
+            <form className="flex flex-col gap-4 sm:gap-5" onSubmit={handleSubmit}>
                 <AuthField
                     id="email"
                     label="Email"
@@ -254,7 +254,7 @@ const Login = () => {
                     labelAside={(
                         <Link
                             to="/reset-password"
-                            className="-my-3 inline-flex min-h-11 items-center text-[13px] font-semibold text-[#141414] hover:underline"
+                            className="-mb-2 -mt-4 inline-flex min-h-11 items-center text-[13px] font-semibold text-[#141414] hover:underline"
                         >
                             Forgot password?
                         </Link>

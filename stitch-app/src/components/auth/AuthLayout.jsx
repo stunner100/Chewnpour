@@ -91,12 +91,12 @@ const ProductPanel = ({ title, subtitle, children }) => (
 
 const AuthLayout = ({ panelTitle, panelSubtitle, panel, children }) => (
     <div className="flex min-h-dvh bg-white font-body text-[#141414]">
-        <section className="flex min-w-0 flex-1 flex-col px-5 py-6 sm:px-12 sm:py-9 lg:max-w-[50%]">
+        <section className="flex min-w-0 flex-1 flex-col px-5 pb-6 pt-3 sm:px-12 sm:py-9 lg:max-w-[50%]">
             <Link to="/" className="inline-flex min-h-11 items-center self-start" aria-label="ChewnPour home">
                 <BrandLogo size={28} decorative />
             </Link>
-            <main className="flex flex-1 items-center justify-center py-8">
-                <div className="flex w-full max-w-[400px] flex-col gap-5">{children}</div>
+            <main className="flex flex-1 items-center justify-center py-3 sm:py-8">
+                <div className="flex w-full max-w-[400px] flex-col gap-4 sm:gap-5">{children}</div>
             </main>
         </section>
         <ProductPanel title={panelTitle} subtitle={panelSubtitle}>{panel}</ProductPanel>
@@ -128,7 +128,7 @@ export const AuthTabs = ({ active }) => (
 );
 
 export const AuthHeading = ({ title, subtitle }) => (
-    <div className="mt-2 flex flex-col gap-2">
+    <div className="flex flex-col gap-2 sm:mt-2">
         <h1 className="m-0 font-grotesk text-[32px] font-extrabold leading-[1.05] tracking-[-0.015em] text-[#141414] [text-wrap:balance] sm:text-[36px]">
             {title}
         </h1>
