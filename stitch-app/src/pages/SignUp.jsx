@@ -294,7 +294,7 @@ const SignUp = () => {
             <GoogleButton onClick={handleGoogleSignIn} disabled={busy} loading={googleLoading} />
             <AuthDivider />
 
-            <form className="flex flex-col gap-5" onSubmit={handleSubmit} noValidate>
+            <form className="flex flex-col gap-4 sm:gap-5" onSubmit={handleSubmit} noValidate>
                 <AuthField
                     id="signup-name"
                     label="Your name"
