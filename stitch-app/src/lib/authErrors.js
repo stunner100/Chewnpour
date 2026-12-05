@@ -31,3 +31,24 @@ export const validateSignUp = ({ name, email, password }) => {
     if (String(password || '').length < 8) errors.password = 'Password must be at least 8 characters';
     return errors;
 };
+
+// better-auth sends an expired or used reset link back to the reset page
+// with ?error=INVALID_TOKEN, and resetPassword() fails with the same code.
+export const isInvalidTokenError = (error) => {
+    const code = typeof error === 'string' ? error.toUpperCase() : errorCode(error);
+    return code === 'INVALID_TOKEN' || errorText(error).includes('invalid token');
+};
+
+// Live checks under the new-password fields; Save stays off until both pass.
+export const newPasswordChecks = (password, confirm) => {
+    const longEnough = String(password || '').length >= 8;
+    const matches = longEnough && String(password) === String(confirm || '');
+    return { longEnough, matches, ready: longEnough && matches };
+};
+
+export const RESEND_COOLDOWN_SECONDS = 60;
+
+export const formatCountdown = (seconds) => {
+    const safe = Math.max(0, Math.ceil(Number(seconds) || 0));
+    return `${Math.floor(safe / 60)}:${String(safe % 60).padStart(2, '0')}`;
+};
