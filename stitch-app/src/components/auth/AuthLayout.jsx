@@ -76,14 +76,14 @@ export const PreviewTutor = () => (
 );
 
 const ProductPanel = ({ title, subtitle, children }) => (
-    <section className="m-5 hidden min-h-[calc(100dvh-2.5rem)] flex-1 flex-col gap-9 overflow-hidden rounded-[32px] bg-[#f4f4f5] px-14 py-16 lg:flex">
+    <section className="m-5 hidden min-h-[calc(100dvh-2.5rem)] flex-1 flex-col gap-7 overflow-hidden rounded-[32px] bg-[#f4f4f5] px-10 py-12 lg:flex xl:gap-9 xl:px-14 xl:py-16">
         <div className="flex max-w-[520px] flex-col gap-3.5">
-            <h2 className="m-0 font-grotesk text-[44px] font-extrabold leading-[1.04] tracking-[-0.015em] text-[#141414] [text-wrap:balance]">
+            <h2 className="m-0 font-grotesk text-[36px] font-extrabold xl:text-[44px] leading-[1.04] tracking-[-0.015em] text-[#141414] [text-wrap:balance]">
                 {title}
             </h2>
             <p className="m-0 text-[17px] leading-normal text-[#6b6b70]">{subtitle}</p>
         </div>
-        <div aria-hidden="true" className="flex max-w-[460px] flex-1 flex-col justify-center gap-4">
+        <div aria-hidden="true" className="flex max-w-[460px] flex-1 flex-col justify-center gap-4 [&>*:nth-child(n+3)]:hidden xl:[&>*:nth-child(n+3)]:flex [@media(max-height:820px)]:[&>*:nth-child(n+3)]:hidden">
             {children}
         </div>
     </section>
@@ -91,12 +91,12 @@ const ProductPanel = ({ title, subtitle, children }) => (
 
 const AuthLayout = ({ panelTitle, panelSubtitle, panel, children }) => (
     <div className="flex min-h-dvh bg-white font-body text-[#141414]">
-        <section className="flex min-w-0 flex-1 flex-col px-5 pb-6 pt-3 sm:px-12 sm:py-9 lg:max-w-[50%]">
+        <section className="flex min-w-0 flex-1 flex-col px-5 pb-6 pt-3 sm:px-12 sm:py-9 lg:max-w-[50%] [@media(max-height:820px)]:py-4">
             <Link to="/" className="inline-flex min-h-11 items-center self-start" aria-label="ChewnPour home">
                 <BrandLogo size={28} decorative />
             </Link>
-            <main className="flex flex-1 items-center justify-center py-3 sm:py-8">
-                <div className="flex w-full max-w-[400px] flex-col gap-4 sm:gap-5">{children}</div>
+            <main className="flex flex-1 items-center justify-center py-3 sm:py-8 [@media(max-height:820px)]:py-2">
+                <div className="flex w-full max-w-[400px] flex-col gap-4 sm:gap-5 [@media(max-height:820px)]:gap-3">{children}</div>
             </main>
         </section>
         <ProductPanel title={panelTitle} subtitle={panelSubtitle}>{panel}</ProductPanel>

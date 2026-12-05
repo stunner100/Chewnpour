@@ -231,7 +231,7 @@ const Login = () => {
             <GoogleButton onClick={handleGoogleSignIn} disabled={loading} />
             <AuthDivider />
 
-            <form className="flex flex-col gap-4 sm:gap-5" onSubmit={handleSubmit}>
+            <form className="flex flex-col gap-4 sm:gap-5 [@media(max-height:820px)]:gap-3" onSubmit={handleSubmit}>
                 <AuthField
                     id="email"
                     label="Email"
